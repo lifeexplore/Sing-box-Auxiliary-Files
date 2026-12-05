@@ -14,7 +14,8 @@ payload:
     - DOMAIN-SUFFIX, global-cdn.me
     - DOMAIN-SUFFIX, famelack.com 
     - DOMAIN-SUFFIX, usatoday.com   
-    - DOMAIN-SUFFIX, funbridge.net 
+    - DOMAIN-SUFFIX, funbridge.net
+    - DOMAIN-SUFFIX, howtogeek.com
     - DOMAIN-KEYWORD, mxwljsq
     - DOMAIN-KEYWORD, megaphone
     - DOMAIN-KEYWORD, whatsapp
