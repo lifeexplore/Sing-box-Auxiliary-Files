@@ -1,0 +1,176 @@
+{
+  "dns": {
+	"servers": [
+	  { "tag": "local", "type": "udp", "server": "223.5.5.5"},
+	  { "tag": "public", "type": "tcp", "server": "8.8.8.8"},
+	  { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"}
+	],	
+    "rules": [
+      {
+        "domain_suffix": [
+          "jddebug.com",
+          "mintegral.net",
+          "rayjump.com",
+          "duokanbox.com",
+          "://mi.com",
+          "://xiaomi.com",
+          "resolver.msg.xiaomi.net"
+        ],
+        "action": "reject"
+      },
+      {
+        "domain_suffix": [
+          ".lan",
+          ".local",
+          ".invalid",
+          "application.lan"
+        ],
+        "server": "local"
+      },    
+      {"clash_mode": "direct", "server": "local"},
+      {"clash_mode": "global", "server": "fakeip"},
+      {"query_type": "HTTPS", "action": "reject"},
+      {"rule_set": "geosite-cn", "server": "local"},      
+      {"query_type": ["A", "AAAA"], "server": "fakeip", "rewrite_ttl": 1},
+      {"server": "public"}
+    ],
+    "client_subnet": "223.5.5.0/24",
+    "strategy": "ipv4_only",
+    "independent_cache": true,
+    "reverse_mapping": true
+  },
+  "outbounds": [
+    {"tag": "🚀 节点选择", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "💿 专线节点", "🇭🇰 香港节点", "🌏 亚洲节点", "🇨🇳 台湾节点", "🇺🇲 美国节点", "🌎 其它节点"]},
+    {"tag": "GLOBAL", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择"]},
+    {"tag": "🌍 国外媒体", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
+    {"tag": "🍀 Google", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
+    {"tag": "🐠 漏网之鱼", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
+    {"tag": "💿 专线节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["专线|IPLC"]}, {"action": "exclude", "keywords": ["RUS"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🇭🇰 香港节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["HK|hk|香港|港|HongKong"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🌏 亚洲节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["日本|东京|大阪|埼玉|[^-]日|JP|Japan|韩国|新加坡"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🇨🇳 台湾节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["台湾|Taiwan"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🇺🇲 美国节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🌎 其它节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["印|英|德国|荷|巴|阿|澳|沙"]}, {"action": "exclude", "keywords": ["RUS"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "♻️ 自动选择", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["官网|到期时间|剩余|流量|套餐|免费|订阅|全球直连|GB|Expire Date|Traffic|ExpireDate"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "🎯 全球直连", "type": "direct"} 
+  ],
+  "route": {
+    "rules": [
+      {"action": "sniff", "sniffer": ["http", "tls", "quic", "dns"], "timeout": "500ms"},
+      {"type": "logical", "mode": "or", "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
+      {"ip_is_private": true, "action": "route", "outbound": "🎯 全球直连"},
+      {"clash_mode": "direct", "action": "route", "outbound": "🎯 全球直连"},
+      {"clash_mode": "global", "action": "route", "outbound": "GLOBAL"},
+      {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "action": "route", "outbound": "🎯 全球直连"},
+      {"domain_suffix": ["tailscale.com", "ts.net"], "action": "route", "outbound": "🎯 全球直连"},
+	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk"], "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Apple", "action": "route", "outbound": "🎯 全球直连"},
+      {"rule_set": "Microsoft", "action": "route", "outbound": "🎯 全球直连"},
+      {"rule_set": "YouTube", "action": "route", "outbound": "🌍 国外媒体"},
+      {"rule_set": "Telegram", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Twitter", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Google", "action": "route", "outbound": "🍀 Google"},
+      {"rule_set": "blacklist", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "geosite-cn", "action": "route", "outbound": "🎯 全球直连"},
+      {"rule_set": "Private", "action": "route", "outbound": "🎯 全球直连"},
+      {"rule_set": "Proxy", "action": "route", "outbound": "GLOBAL"},
+      {"action": "resolve"},      
+      {"rule_set": "Googleip", "action": "route", "outbound": "🍀 Google"},
+      {"rule_set": "Facebookip", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Netflixip", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Telegramip", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Twitterip", "action": "route", "outbound": "GLOBAL"},
+      {"rule_set": "Privateip", "action": "route", "outbound": "🎯 全球直连"},    
+      {"rule_set": "Appleip", "action": "route", "outbound": "🎯 全球直连"},    
+      {"rule_set": "geoip-cn", "action": "route", "outbound": "🎯 全球直连"}
+    ],
+    "rule_set": [
+      {"tag": "blacklist", "type": "remote", "format": "source", "url": "https://raw.githubusercontent.com/lifeexplore/OpenClash-Auxiliary-Files/openclash-auxiliary-files/blacklist.json", "download_detour": "GLOBAL"},
+      {"tag": "YouTube", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/youtube.srs", "download_detour": "GLOBAL"},
+      {"tag": "Google", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/google.srs", "download_detour": "GLOBAL"},
+      {"tag": "Apple", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/apple.srs", "download_detour": "GLOBAL"},
+      {"tag": "Microsoft", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/microsoft.srs", "download_detour": "GLOBAL"},
+      {"tag": "Telegram", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/telegram.srs", "download_detour": "GLOBAL"},
+      {"tag": "Twitter", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/twitter.srs", "download_detour": "GLOBAL"},
+      {"tag": "Proxy", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/proxy.srs", "download_detour": "GLOBAL"},
+      {"tag": "Private", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/private.srs", "download_detour": "GLOBAL"},
+      {"tag": "geosite-cn", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/cn.srs", "download_detour": "GLOBAL"},
+      {"tag": "Googleip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/google.srs", "download_detour": "GLOBAL"},
+      {"tag": "Facebookip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/facebook.srs", "download_detour": "GLOBAL"},
+      {"tag": "Netflixip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/netflix.srs", "download_detour": "GLOBAL"},
+	  {"tag": "Telegramip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/telegram.srs", "download_detour": "GLOBAL"},
+      {"tag": "Twitterip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/twitter.srs", "download_detour": "GLOBAL"},
+      {"tag": "Privateip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/private.srs", "download_detour": "GLOBAL"},
+      {"tag": "Appleip", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/apple.srs", "download_detour": "GLOBAL"},
+      {"tag": "geoip-cn", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/cn.srs", "download_detour": "GLOBAL"}
+    ],
+    "final": "🐠 漏网之鱼",
+	"auto_detect_interface": true,
+    "default_domain_resolver": {"server": "local"}
+  },
+  "inbounds": [
+    {
+      "tag": "dns-in",
+      "type": "direct",
+      "listen": "::",
+      "listen_port": 1053
+    },
+    {
+      "tag": "http-in",
+      "type": "http",
+      "listen": "::",
+      "listen_port": 8080
+    },
+    {
+      "tag": "socks-in",
+      "type": "socks",
+      "listen": "::",
+      "listen_port": 1080
+    },
+    {
+      "tag": "redirect-in",
+      "type": "redirect",
+      "listen": "::",
+      "listen_port": 7890
+    },
+    {
+      "tag": "tproxy-in",
+      "type": "tproxy",
+      "listen": "::",
+      "listen_port": 7891
+    },
+    {
+      "tag": "tun-in",
+      "type": "tun",
+      "interface_name": "momo",
+      "mtu": 1400,    
+      "address": ["172.31.0.1/30"],
+  	  "stack": "system",
+      "auto_route": true,
+  	  "strict_route": false,
+  	  "sniff": true,
+  	  "sniff_override_destination": true,
+  	  "sniff_timeout": "100ms"
+    }
+  ],
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "path": "/etc/momo/run/cache.db",
+      "store_fakeip": true
+    },
+    "clash_api": {
+      "external_controller": "0.0.0.0:9090",
+      "external_ui": "/etc/momo/run/ui",
+      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_detour": "🎯 全球直连",
+      "secret": "#/proxies",
+      "default_mode": "rule"
+    }
+  },
+  "log": {
+    "disabled": false,
+    "level": "info",
+    "timestamp": true
+  }
+}
