@@ -37,17 +37,11 @@
     "independent_cache": true
   },
   "outbounds": [
-    {"tag": "🚀 节点选择", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "💿 专线节点", "🇭🇰 香港节点", "🌏 亚洲节点", "🇨🇳 台湾节点", "🇺🇲 美国节点", "🌎 其它节点"]},
+    {"tag": "🚀 节点选择", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"]},
     {"tag": "GLOBAL", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择"]},
     {"tag": "🌍 国外媒体", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
     {"tag": "🍀 Google", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
     {"tag": "🐠 漏网之鱼", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "♻️ 自动选择", "🎯 全球直连"]},
-    {"tag": "💿 专线节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["专线|IPLC"]}, {"action": "exclude", "keywords": ["RUS"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "🇭🇰 香港节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["HK|hk|香港|港|HongKong"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "🌏 亚洲节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["日本|东京|大阪|埼玉|[^-]日|JP|Japan|韩国|新加坡"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "🇨🇳 台湾节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["台湾|Taiwan"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "🇺🇲 美国节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "🌎 其它节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["印|英|德国|荷|巴|阿|澳|沙"]}, {"action": "exclude", "keywords": ["RUS"]}], "interval": "10m", "tolerance": 100},
     {"tag": "♻️ 自动选择", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["官网|到期时间|剩余|流量|套餐|免费|订阅|全球直连|GB|Expire Date|Traffic|ExpireDate"]}], "interval": "10m", "tolerance": 100},
     {"tag": "🎯 全球直连", "type": "direct"}
   ],
