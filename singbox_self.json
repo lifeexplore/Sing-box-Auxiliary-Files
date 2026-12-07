@@ -54,8 +54,7 @@
       {"rule_set": "blacklist", "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "geosite-cn", "action": "route", "outbound": "🎯 全球直连"},
       {"rule_set": "Private", "action": "route", "outbound": "🎯 全球直连"},
-      {"rule_set": "Proxy", "action": "route", "outbound": "GLOBAL"},
-      {"action": "resolve"},      
+      {"rule_set": "Proxy", "action": "route", "outbound": "GLOBAL"},     
       {"rule_set": "Googleip", "action": "route", "outbound": "🍀 Google"},
       {"rule_set": "Facebookip", "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Netflixip", "action": "route", "outbound": "GLOBAL"},
@@ -63,7 +62,8 @@
       {"rule_set": "Twitterip", "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Privateip", "action": "route", "outbound": "🎯 全球直连"},    
       {"rule_set": "Appleip", "action": "route", "outbound": "🎯 全球直连"},    
-      {"rule_set": "geoip-cn", "action": "route", "outbound": "🎯 全球直连"}
+      {"rule_set": "geoip-cn", "action": "route", "outbound": "🎯 全球直连"},
+      {"action": "resolve"}      
     ],
     "rule_set": [
       {"tag": "blacklist", "type": "remote", "format": "source", "url": "https://raw.githubusercontent.com/lifeexplore/OpenClash-Auxiliary-Files/openclash-auxiliary-files/blacklist.json", "download_detour": "GLOBAL"},
