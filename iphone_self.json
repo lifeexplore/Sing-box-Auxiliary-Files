@@ -15,9 +15,9 @@
         ],
         "server": "local"
       },    
-      {"query_type": ["HTTPS", "SVCB"], "action": "predefined", "rcode": "NOERROR"},
-      {"rule_set": "geosite-cn", "server": "local"},
-      {"query_type": ["A", "AAAA"], "server": "fakeip", "rewrite_ttl": 1}
+	  {"query_type": "HTTPS", "action": "reject"},
+      {"outbound": "any", "action": "route", "server": "local", "disable_cache": true},
+      {"rule_set": "geosite-cn", "action": "route", "server": "local"} 
     ],
     "final": "foreign",
     "client_subnet": "223.5.5.0/24",
