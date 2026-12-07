@@ -1,9 +1,9 @@
 {
   "dns": {
     "servers": [
-      {"tag": "local", "address": "https://223.5.5.5/dns-query", "detour": "🎯 全球直连"},
-      {"tag": "public", "address": "https://223.6.6.6/dns-query", "detour": "🎯 全球直连"},
-      {"tag": "foreign", "address": "https://8.8.8.8/dns-query", "detour": "GLOBAL"}
+	  { "tag": "local", "type": "https", "server": "223.5.5.5"},
+	  { "tag": "public", "type": "tcp", "server": "8.8.8.8", "detour": "GLOBAL"},
+	  { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"}
     ],
     "rules": [
       {
@@ -50,13 +50,7 @@
       {"rule_set": "Microsoft", "action": "route", "outbound": "🎯 全球直连"},
       {"rule_set": "Private", "action": "route", "outbound": "🎯 全球直连"},
       {"rule_set": "Proxy", "action": "route", "outbound": "GLOBAL"},
-      {"rule_set": "Googleip", "action": "route", "outbound": "🍀 Google"},
-      {"rule_set": "Facebookip", "action": "route", "outbound": "GLOBAL"},
-      {"rule_set": "Netflixip", "action": "route", "outbound": "GLOBAL"},
-      {"rule_set": "Telegramip", "action": "route", "outbound": "GLOBAL"},
-      {"rule_set": "Twitterip", "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Privateip", "action": "route", "outbound": "🎯 全球直连"},    
-      {"rule_set": "Appleip", "action": "route", "outbound": "🎯 全球直连"},    
       {"rule_set": "geoip-cn", "action": "route", "outbound": "🎯 全球直连"},
       {"action": "resolve"}
     ],
@@ -71,17 +65,11 @@
       {"tag": "Proxy", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/proxy.srs", "download_detour": "GLOBAL"},
       {"tag": "Private", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/private.srs", "download_detour": "GLOBAL"},
       {"tag": "geosite-cn", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/cn.srs", "download_detour": "GLOBAL"},
-      {"tag": "Googleip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/google.srs", "download_detour": "GLOBAL"},
-      {"tag": "Facebookip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/facebook.srs", "download_detour": "GLOBAL"},
-      {"tag": "Netflixip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/netflix.srs", "download_detour": "GLOBAL"},
-	  {"tag": "Telegramip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/telegram.srs", "download_detour": "GLOBAL"},
-      {"tag": "Twitterip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/twitter.srs", "download_detour": "GLOBAL"},
       {"tag": "Privateip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/private.srs", "download_detour": "GLOBAL"},
-      {"tag": "Appleip", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/apple.srs", "download_detour": "GLOBAL"},
       {"tag": "geoip-cn", "type": "remote", "format": "binary", "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/cn.srs", "download_detour": "GLOBAL"}
     ],
     "final": "🐠 漏网之鱼",
-	"auto_detect_interface": true
+	"default_domain_resolver": { "server": "local" }    
   },
   "inbounds": [
     {
@@ -89,13 +77,11 @@
       "tag": "tun-in",
       "address": [
         "172.19.0.0/30",
-        "fdfe:dcba:9876::0/126"
+        "fdfe:dcba:9876::1/126"
       ],
-      "stack": "gvisor",
+      "stack": "system",
       "auto_route": true,
-	  "strict_route": true,
-      "sniff": true,   
-      "sniff_override_destination": true      
+	  "strict_route": true
     }
   ],
   "experimental": {
@@ -103,12 +89,6 @@
       "enabled": true,
       "store_fakeip": true
     },
-    "clash_api": {
-      "external_controller": "127.0.0.1:9090",
-      "external_ui": "ui",
-      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
-      "external_ui_download_detour": "🎯 全球直连"
-    }    
   },
   "log": {
     "disabled": false,
