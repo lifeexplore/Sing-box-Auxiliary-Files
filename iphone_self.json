@@ -1,9 +1,9 @@
 {
   "dns": {
     "servers": [
-	  { "tag": "local", "type": "https", "server": "223.5.5.5"},
-	  { "tag": "public", "type": "tcp", "server": "8.8.8.8", "detour": "GLOBAL"},
-	  { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"}
+      { "tag": "local", "type": "https", "server": "223.5.5.5" },
+      { "tag": "public", "type": "tcp", "server": "8.8.8.8", "detour": "GLOBAL" },
+      { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15" }
     ],
     "rules": [
       {
