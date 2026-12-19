@@ -29,10 +29,11 @@
   },
   "outbounds": [
     {"tag": "🚀 节点选择", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"]},
-    {"tag": "GLOBAL", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择"]},
+    {"tag": "GLOBAL", "type": "selector", "outbounds": ["💓 节点保活", "🚀 节点选择", "🛸 自建hy", "👨‍💻 自建ws"]},
     {"tag": "🌍 国外媒体", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🍀 Google", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🐠 漏网之鱼", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
+    {"tag": "💓 节点保活", "type": "urltest", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"], "url": "https://gstatic.com", "interval": "3m", "tolerance": 100, "idle_timeout": "24h" },
     {"tag": "🎯 全球直连", "type": "direct"} 
   ],
   "route": {
