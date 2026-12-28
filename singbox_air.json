@@ -51,7 +51,7 @@
     {"tag": "🇨🇳 台湾节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["台湾|Taiwan"]}], "interval": "10m", "tolerance": 100},
     {"tag": "🇺🇲 美国节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States"]}], "interval": "10m", "tolerance": 100},
     {"tag": "🌎 其它节点", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "include", "keywords": ["印|英|德国|荷|巴|阿|澳|沙"]}, {"action": "exclude", "keywords": ["RUS"]}], "interval": "10m", "tolerance": 100},
-    {"tag": "♻️ 自动选择", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["官网|到期时间|剩余|流量|套餐|免费|订阅|全球直连|GB|Expire Date|Traffic|ExpireDate"]}], "interval": "10m", "tolerance": 100},
+    {"tag": "♻️ 自动选择", "type": "urltest", "outbounds": ["{all}"], "filter": [{"action": "exclude", "keywords": ["官网|到期时间|剩余|流量|套餐|免费|订阅|全球直连|GB|Expire Date|Traffic|ExpireDate"]}], "interval": "1m", "tolerance": 100},
     {"tag": "🎯 全球直连", "type": "direct"} 
   ],
   "route": {
@@ -62,6 +62,7 @@
       {"clash_mode": "direct", "action": "route", "outbound": "🎯 全球直连"},
       {"clash_mode": "global", "action": "route", "outbound": "GLOBAL"},
       {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "action": "route", "outbound": "🎯 全球直连"},
+      {"ip_cidr": ["198.18.0.254/32"], "action": "route","outbound": "💓 节点保活"}, 
       {"domain_suffix": ["tailscale.com", "ts.net"], "action": "route", "outbound": "🎯 全球直连"},
 	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk"], "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Apple", "action": "route", "outbound": "🎯 全球直连"},
@@ -166,7 +167,7 @@
     "clash_api": {
       "external_controller": "0.0.0.0:9090",
       "external_ui": "/etc/momo/run/ui",
-      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
       "external_ui_download_detour": "🎯 全球直连",
       "secret": "proxies",
       "default_mode": "rule"
