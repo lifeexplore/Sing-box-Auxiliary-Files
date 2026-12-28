@@ -30,7 +30,7 @@
     {"tag": "🌍 国外媒体", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🍀 Google", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🐠 漏网之鱼", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
-    {"tag": "💓 节点保活", "type": "urltest", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"], "url": "https://gstatic.com", "interval": "3m", "tolerance": 100, "idle_timeout": "24h" },
+    {"tag": "💓 节点保活", "type": "urltest", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"], "url": "http://www.gstatic.com/generate_204", "interval": "1m", "tolerance": 100, "idle_timeout": "24h" },
     {"tag": "🎯 全球直连", "type": "direct"}
   ],
   "route": { 
@@ -39,6 +39,7 @@
       {"type": "logical", "mode": "or", "rules": [{"port": 53}, {"protocol": "dns"}], "action": "hijack-dns"},
       {"ip_is_private": true, "action": "route", "outbound": "🎯 全球直连"},
       {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "action": "route", "outbound": "🎯 全球直连"},
+      {"ip_cidr": ["198.18.0.254/32"], "action": "route","outbound": "💓 节点保活"}, 
       {"domain_suffix": ["tailscale.com", "ts.net"], "action": "route", "outbound": "🎯 全球直连"},
 	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk"], "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "YouTube", "action": "route", "outbound": "🌍 国外媒体"},
