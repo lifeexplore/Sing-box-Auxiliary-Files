@@ -19,6 +19,7 @@ payload:
     - DOMAIN-SUFFIX, radiotime.com  
     - DOMAIN-SUFFIX, tunein.com
     - DOMAIN-SUFFIX, pubmatic.com
+    - DOMAIN-SUFFIX, branch.io
     - DOMAIN-KEYWORD, mxwljsq
     - DOMAIN-KEYWORD, megaphone
     - DOMAIN-KEYWORD, whatsapp
