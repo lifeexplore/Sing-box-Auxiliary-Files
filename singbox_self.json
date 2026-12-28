@@ -12,7 +12,7 @@
           ".local",
           ".invalid",
           "application.lan"
-        ],
+        ],        
         "server": "local"
       },    
       {"clash_mode": "direct", "server": "local"},
@@ -33,7 +33,7 @@
     {"tag": "🌍 国外媒体", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🍀 Google", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
     {"tag": "🐠 漏网之鱼", "type": "selector", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws", "🚀 节点选择", "🎯 全球直连"]},
-    {"tag": "💓 节点保活", "type": "urltest", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"], "url": "https://gstatic.com", "interval": "3m", "tolerance": 100, "idle_timeout": "24h" },
+    {"tag": "💓 节点保活", "type": "urltest", "outbounds": ["🛸 自建hy", "👨‍💻 自建ws"], "url": "https://www.gstatic.com/generate_204", "interval": "1m", "tolerance": 100, "idle_timeout": "24h" },
     {"tag": "🎯 全球直连", "type": "direct"} 
   ],
   "route": {
@@ -44,6 +44,7 @@
       {"clash_mode": "direct", "action": "route", "outbound": "🎯 全球直连"},
       {"clash_mode": "global", "action": "route", "outbound": "GLOBAL"},
       {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "action": "route", "outbound": "🎯 全球直连"},
+      {"ip_cidr": ["198.18.0.254/32"], "action": "route","outbound": "💓 节点保活"}, 
       {"domain_suffix": ["tailscale.com", "ts.net"], "action": "route", "outbound": "🎯 全球直连"},
 	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk"], "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Apple", "action": "route", "outbound": "🎯 全球直连"},
@@ -141,7 +142,7 @@
     "clash_api": {
       "external_controller": "0.0.0.0:9090",
       "external_ui": "/etc/momo/run/ui",
-      "external_ui_download_url": "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
       "external_ui_download_detour": "🎯 全球直连",
       "secret": "proxies",
       "default_mode": "rule"
