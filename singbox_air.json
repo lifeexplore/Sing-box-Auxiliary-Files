@@ -3,7 +3,8 @@
 	"servers": [
 	  { "tag": "local", "type": "https", "server": "223.5.5.5"},
 	  { "tag": "public", "type": "tcp", "server": "8.8.8.8", "detour": "GLOBAL"},
-	  { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"}
+	  { "tag": "fakeip", "type": "fakeip", "inet4_range": "198.18.0.0/15"},
+      { "type": "udp", "tag": "local", "server": "223.5.5.5"}
 	],	
     "rules": [
       {
@@ -34,6 +35,7 @@
       {"query_type": ["A", "AAAA"], "server": "fakeip", "rewrite_ttl": 1},
       {"server": "public"}
     ],
+    "final": "local",
     "client_subnet": "223.5.5.0/24",
     "strategy": "ipv4_only",
     "independent_cache": true,
