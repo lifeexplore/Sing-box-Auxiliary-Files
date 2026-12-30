@@ -48,7 +48,7 @@
       {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "action": "route", "outbound": "🎯 全球直连"},
       {"ip_cidr": ["198.18.0.254/32"], "action": "route","outbound": "💓 节点保活"}, 
       {"domain_suffix": ["tailscale.com", "ts.net"], "action": "route", "outbound": "🎯 全球直连"},
-	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk", "radiotime.com"], "action": "route", "outbound": "GLOBAL"},
+	  {"domain_suffix": ["bbc.co.uk", "bbci.co.uk", "radiotime.com", "funbridge.net"], "action": "route", "outbound": "GLOBAL"},
       {"rule_set": "Apple", "action": "route", "outbound": "🎯 全球直连"},
       {"rule_set": "Microsoft", "action": "route", "outbound": "🎯 全球直连"},
       {"rule_set": "YouTube", "action": "route", "outbound": "🌍 国外媒体"},
