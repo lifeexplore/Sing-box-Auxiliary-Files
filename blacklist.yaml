@@ -15,6 +15,7 @@ payload:
     - DOMAIN-SUFFIX, famelack.com 
     - DOMAIN-SUFFIX, usatoday.com   
     - DOMAIN-SUFFIX, howtogeek.com 
+    - DOMAIN-SUFFIX, digvps.com 
     - DOMAIN-KEYWORD, mxwljsq
     - DOMAIN-KEYWORD, megaphone
     - DOMAIN-KEYWORD, whatsapp
