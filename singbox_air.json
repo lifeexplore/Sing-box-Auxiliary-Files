@@ -90,7 +90,7 @@
       {"rule_set": "ad-ip", "action": "reject"}      
     ],
     "rule_set": [
-      {"tag": "blacklist", "type": "remote", "format": "source", "url": "https://raw.githubusercontent.com/lifeexplore/OpenClash-Auxiliary-Files/openclash-auxiliary-files/blacklist.json", "download_detour": "GLOBAL"},
+      {"tag": "blacklist", "type": "remote", "format": "source", "url": "https://raw.githubusercontent.com/lifeexplore/Sing-box-Auxiliary-Files/sing-box-auxiliary-files/blacklist.json", "download_detour": "GLOBAL"},
       {"tag": "YouTube", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/youtube.srs", "download_detour": "GLOBAL"},
       {"tag": "Google", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/google.srs", "download_detour": "GLOBAL"},
       {"tag": "Apple", "type": "remote", "format": "binary", "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geosite/apple.srs", "download_detour": "GLOBAL"},
